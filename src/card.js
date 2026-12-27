@@ -65,7 +65,8 @@ export function renderOverlapCardCanvas(model, options = {}) {
 
   ctx.fillStyle = "#FDE7C8";
   ctx.font = '500 16px "Golos Text", system-ui, sans-serif';
-  ctx.fillText(`Hoursweep Meridian Board · ${durationMin}-min window · IANA Intl Engine`, pad + 32, pad + 82);
+  const extraNote = cityCount > 5 ? ` · showing top 5 of ${cityCount}` : "";
+  ctx.fillText(`Hoursweep Meridian Board · ${durationMin}-min window${extraNote} · IANA Intl Engine`, pad + 32, pad + 82);
 
   // Overlap status pill in header right
   const statusMap = {

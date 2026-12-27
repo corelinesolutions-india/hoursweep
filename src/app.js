@@ -164,19 +164,27 @@ function initToolApp() {
   }
 
   // Decode #s= hash if present (strict validation + safe fallback)
-  if (window.location.hash && window.location.hash.includes("s=")) {
-    const decoded = decodeState(window.location.hash);
-    if (decoded.ok && !decoded.empty) {
-      state.cities = decoded.state.cities;
-      state.selectedEpochMs = decoded.state.selectedEpochMs;
-      state.hour12 = decoded.state.hour12;
-      state.durationMin = decoded.state.durationMin;
-      state.baseIdx = decoded.state.baseIdx;
-      state.liveTick = false;
-    } else if (!decoded.ok) {
-      showNotice(decoded.error, "warn");
+  function applyHashState(shouldRender = false) {
+    if (window.location.hash && window.location.hash.includes("s=")) {
+      const decoded = decodeState(window.location.hash);
+      if (decoded.ok && !decoded.empty) {
+        state.cities = decoded.state.cities;
+        state.selectedEpochMs = decoded.state.selectedEpochMs;
+        state.hour12 = decoded.state.hour12;
+        state.durationMin = decoded.state.durationMin;
+        state.baseIdx = decoded.state.baseIdx;
+        state.liveTick = false;
+        clearNotice();
+      } else if (!decoded.ok) {
+        state.cities = getDefaultCities(pageMode);
+        state.baseIdx = 0;
+        showNotice(decoded.error, "warn");
+      }
+      if (shouldRender) renderAll();
     }
   }
+  applyHashState(false);
+  window.addEventListener("hashchange", () => applyHashState(true));
 
   let currentModel = null;
 

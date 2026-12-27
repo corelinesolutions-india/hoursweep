@@ -585,6 +585,7 @@ main {
   touch-action: none;
   user-select: none;
   min-width: 0;
+  overflow: hidden;
 }
 
 .scrubber-ticks {
@@ -1205,6 +1206,17 @@ main {
   }
   .mobile-drawer-grid {
     grid-template-columns: 1fr;
+  }
+  .scrubber-track-wrap {
+    gap: 4px;
+  }
+  .scrubber-track-wrap .btn-sm {
+    padding: 0 8px;
+    font-size: 0.8125rem;
+  }
+  .scrubber-ticks span:nth-child(2),
+  .scrubber-ticks span:nth-child(4) {
+    display: none;
   }
 }
 
