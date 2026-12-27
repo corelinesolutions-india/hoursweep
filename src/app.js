@@ -403,7 +403,7 @@ function initToolApp() {
       : QUICK_ADD_IDS.map(findCityById).filter((c) => c && !exclude.includes(c.id));
 
     if (list.length === 0) {
-      cityResultsEl.innerHTML = '<span class="city-sub">No matching cities left to add. Try another city, country, or abbreviation (e.g., Kathmandu, Adelaide, St. John's, CET).</span>';
+      cityResultsEl.innerHTML = '<span class="city-sub">No matching cities left to add. Try another city, country, or abbreviation (e.g., Kathmandu, Adelaide, St. John’s, CET).</span>';
       return;
     }
 
