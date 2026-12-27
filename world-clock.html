@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live World Clock & 24-Hour Daylight Wall — Hoursweep</title>
+  <meta name="description" content="Check live second-by-second local times across major global cities with regional filters, UTC offsets, DST status, and an interactive 24-hour daylight ribbon." />
+  <link rel="canonical" href="https://hoursweep.vercel.app/world-clock" />
+  <meta name="google-site-verification" content="tOJptyvaE9GlFDanRX7YAf15_Y9Ti-y9KfUM5iKymT0" />
+  <meta name="theme-color" content="#162B5C" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Live World Clock & 24-Hour Daylight Wall — Hoursweep" />
+  <meta property="og:description" content="Check live second-by-second local times across major global cities with regional filters, UTC offsets, DST status, and an interactive 24-hour daylight ribbon." />
+  <meta property="og:url" content="https://hoursweep.vercel.app/world-clock" />
+  <meta property="og:image" content="https://hoursweep.vercel.app/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Live World Clock & 24-Hour Daylight Wall — Hoursweep" />
+  <meta name="twitter:description" content="Check live second-by-second local times across major global cities with regional filters, UTC offsets, DST status, and an interactive 24-hour daylight ribbon." />
+  <meta name="twitter:image" content="https://hoursweep.vercel.app/og.jpg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/red-hat-display-latin-700-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/golos-text-latin-400-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hoursweep","url":"https://hoursweep.vercel.app/world-clock","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Check live second-by-second local times across major global cities with regional filters, UTC offsets, DST status, and an interactive 24-hour daylight ribbon.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the world clock update automatically without refreshing?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every tile ticks every second using your device clock and native IANA time-zone rules, and the browser tab title shows live UTC time."}},{"@type":"Question","name":"Why do some cities show :30 or :45 offsets?","acceptedAnswer":{"@type":"Answer","text":"Regions like India (UTC+5:30), Nepal (UTC+5:45), South Australia (UTC+9:30/+10:30), and Newfoundland (UTC-3:30/-2:30) use non-integer UTC offsets that Hoursweep displays accurately."}}]}</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/">
+      <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="#162B5C"/>
+  <rect x="10" y="18" width="12" height="28" rx="3" fill="#233E7A"/>
+  <rect x="22" y="18" width="10" height="28" rx="2" fill="#FDE7C8"/>
+  <rect x="32" y="18" width="22" height="28" rx="3" fill="#FFFDF8"/>
+  <rect x="34" y="18" width="12" height="5" rx="1.5" fill="#156B45"/>
+  <rect x="31" y="11" width="4" height="42" rx="2" fill="#C96A14"/>
+  <circle cx="33" cy="11" r="4" fill="#C96A14"/>
+</svg>
+      <span>Hoursweep</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="/">Converter</a><a href="/meeting-planner">Meeting Planner</a><a href="/world-clock" aria-current="page">World Clock</a><a href="/est-to-ist">EST → IST</a><a href="/utc-converter">UTC</a><a href="/time-difference">Time Diff</a>
+    </nav>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+  </div>
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="All pages">
+    <div class="mobile-drawer-grid">
+      <a href="/">Time Converter</a><a href="/meeting-planner">Meeting Planner</a><a href="/world-clock" aria-current="page">World Clock</a><a href="/est-to-ist">EST to IST</a><a href="/pst-to-est">PST to EST</a><a href="/est-to-gmt">EST to GMT</a><a href="/utc-converter">UTC Converter</a><a href="/ist-to-gmt">IST to GMT</a><a href="/pst-to-ist">PST to IST</a><a href="/time-difference">Time Difference</a><a href="/about">About</a><a href="/privacy">Privacy</a>
+    </div>
+  </nav>
+</header>
+  <main id="main-content" data-page="world-clock">
+    <div class="container">
+      <div class="page-hero">
+        <h1>Live World Clock & Daylight Wall</h1>
+        <p class="page-subtitle">Real-time 1-second global clocks with regional filters, UTC offsets, and a 24-hour solar meridian board below.</p>
+      </div>
+      
+  <section class="action-bar" aria-label="Primary actions">
+    <div class="action-group">
+      <button type="button" class="btn btn-primary" id="btn-snap-now">Snap to Now</button>
+      <button type="button" class="btn btn-pine" id="btn-best-overlap">Best Overlap</button>
+      <button type="button" class="btn" id="btn-copy-invite">Copy Invite</button>
+      <button type="button" class="btn" id="btn-download-ics">Download .ics</button>
+      <button type="button" class="btn" id="btn-download-png">Download PNG</button>
+      <button type="button" class="btn" id="btn-share-link">Share Link</button>
+    </div>
+    <div class="action-group">
+      <div class="pill-toggle" role="group" aria-label="Clock format">
+        <button type="button" id="btn-12h" aria-pressed="false">12h</button>
+        <button type="button" id="btn-24h" aria-pressed="true">24h</button>
+      </div>
+      
+    </div>
+  </section>
+
+  <div class="notice-banner" id="notice-banner" role="status" aria-live="polite"></div>
+
+  <div class="control-strip">
+    <div class="date-stepper" role="group" aria-label="Date stepper">
+      <button type="button" class="btn btn-sm" id="btn-prev-day">Prev</button>
+      <button type="button" class="btn btn-sm" id="btn-today">Today</button>
+      <button type="button" class="btn btn-sm" id="btn-next-day">Next</button>
+      <button type="button" class="btn btn-sm" id="btn-next-week">+1 wk</button>
+      <span class="date-readout" id="date-readout">Loading date…</span>
+    </div>
+    <div class="overlap-summary" id="overlap-summary"></div>
+  </div>
+
+  
+
+  
+
+  <section class="mode-panel" aria-label="Live World Clock Wall">
+    <div class="scrubber-head">
+      <h2 class="panel-heading">Live Global Clock Wall</h2>
+      <div class="chip-row" role="group" aria-label="Filter clocks by region">
+        <button type="button" class="btn btn-sm is-active" data-region="All">All</button>
+        <button type="button" class="btn btn-sm" data-region="Americas">Americas</button>
+        <button type="button" class="btn btn-sm" data-region="Europe">Europe</button>
+        <button type="button" class="btn btn-sm" data-region="Asia & India">Asia &amp; India</button>
+        <button type="button" class="btn btn-sm" data-region="Oceania & Middle East">Oceania &amp; MEA</button>
+      </div>
+    </div>
+    <div class="clock-wall-grid" id="world-clock-wall"></div>
+  </section>
+
+  <section class="scrubber-panel" aria-label="Solar meridian time scrubber">
+    <div class="scrubber-head">
+      <div class="scrubber-title">
+        <span>Solar Meridian Hairline Scrubber (drag, click any hour, or press ← / →)</span>
+        <span class="scrubber-utc" id="scrubber-utc">--:-- UTC</span>
+      </div>
+    </div>
+    <div class="scrubber-track-wrap">
+      <button type="button" class="btn btn-sm" id="btn-scrub-prev" aria-label="Step back 30 minutes">−30m</button>
+      <div class="scrubber-track" id="scrubber-track" role="slider" tabindex="0" aria-label="Scrub time of day across all cities" aria-valuemin="0" aria-valuemax="47" aria-valuenow="24">
+        <div class="scrubber-ticks">
+          <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span>
+        </div>
+        <div class="scrubber-thumb" id="scrubber-thumb"></div>
+      </div>
+      <button type="button" class="btn btn-sm" id="btn-scrub-next" aria-label="Step forward 30 minutes">+30m</button>
+    </div>
+  </section>
+
+  <section class="meridian-board" id="meridian-board" aria-label="Pinned cities 24-hour meridian board"></section>
+
+  <section class="overlap-panel" aria-label="Best working-hours overlap slots">
+    <h2 class="panel-heading">One-Click Working-Hours Overlap Slots</h2>
+    <div class="chip-row" id="overlap-chips"></div>
+  </section>
+
+  <section class="adder-panel" aria-label="Add a city to the board">
+    <h2 class="panel-heading">Add City (85+ Worldwide IANA Zones)</h2>
+    <div class="search-row">
+      <label for="city-search" class="skip-link">Search city, country, or time zone</label>
+      <input type="search" id="city-search" class="city-search-input" role="combobox" aria-expanded="true" aria-controls="city-results" placeholder="Search city, country, or zone (e.g. Kathmandu, Adelaide, St. John's, CET)…" autocomplete="off" />
+      <button type="button" class="btn" id="btn-save-board">Save Board</button>
+    </div>
+    <div class="city-results" id="city-results" role="listbox" aria-label="Matching cities"></div>
+    <div>
+      <div class="city-sub saved-boards-label">Saved Boards (stored locally only when you click Save Board)</div>
+      <div class="chip-row" id="saved-boards-list"></div>
+    </div>
+  </section>
+
+  <div class="trust-bar">
+    <span>Runs 100% in your browser</span>
+    <span>Native IANA Intl.DateTimeFormat DST &amp; half-hour accuracy</span>
+    <span>Zero sign-up · Free forever</span>
+  </div>
+
+  
+
+  <section class="content-section">
+    <h2>Popular Converters &amp; Tools</h2>
+    <div class="related-links">
+      <a class="btn btn-sm" href="/meeting-planner">Meeting Overlap Planner</a>
+      <a class="btn btn-sm" href="/world-clock">Live World Clock</a>
+      <a class="btn btn-sm" href="/est-to-ist">EST to IST</a>
+      <a class="btn btn-sm" href="/pst-to-est">PST to EST</a>
+      <a class="btn btn-sm" href="/est-to-gmt">EST to GMT</a>
+      <a class="btn btn-sm" href="/utc-converter">UTC Converter</a>
+      <a class="btn btn-sm" href="/ist-to-gmt">IST to GMT</a>
+      <a class="btn btn-sm" href="/pst-to-ist">PST to IST</a>
+      <a class="btn btn-sm" href="/time-difference">Time Difference</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>Frequently Asked Questions</h2>
+    <details class="faq-item"><summary>Does the world clock update automatically without refreshing?</summary><p>Yes. Every tile ticks every second using your device clock and native IANA time-zone rules, and the browser tab title shows live UTC time.</p></details><details class="faq-item"><summary>Why do some cities show :30 or :45 offsets?</summary><p>Regions like India (UTC+5:30), Nepal (UTC+5:45), South Australia (UTC+9:30/+10:30), and Newfoundland (UTC-3:30/-2:30) use non-integer UTC offsets that Hoursweep displays accurately.</p></details>
+  </section>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>Hoursweep · 100% browser-side IANA time-zone engine · No sign-up required</div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/">Converter</a>
+      <a href="/meeting-planner">Meeting Planner</a>
+      <a href="/world-clock">World Clock</a>
+      <a href="/time-difference">Time Diff</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

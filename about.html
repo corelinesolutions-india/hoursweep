@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Hoursweep — Client-Side IANA Time Zone Engine</title>
+  <meta name="description" content="Learn how Hoursweep computes global time zones, Daylight Saving Time transitions, and working-hours overlaps 100% inside your browser using native IANA Intl APIs." />
+  <link rel="canonical" href="https://hoursweep.vercel.app/about" />
+  <meta name="google-site-verification" content="tOJptyvaE9GlFDanRX7YAf15_Y9Ti-y9KfUM5iKymT0" />
+  <meta name="theme-color" content="#162B5C" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="About Hoursweep — Client-Side IANA Time Zone Engine" />
+  <meta property="og:description" content="Learn how Hoursweep computes global time zones, Daylight Saving Time transitions, and working-hours overlaps 100% inside your browser using native IANA Intl APIs." />
+  <meta property="og:url" content="https://hoursweep.vercel.app/about" />
+  <meta property="og:image" content="https://hoursweep.vercel.app/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About Hoursweep — Client-Side IANA Time Zone Engine" />
+  <meta name="twitter:description" content="Learn how Hoursweep computes global time zones, Daylight Saving Time transitions, and working-hours overlaps 100% inside your browser using native IANA Intl APIs." />
+  <meta name="twitter:image" content="https://hoursweep.vercel.app/og.jpg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/red-hat-display-latin-700-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/golos-text-latin-400-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hoursweep","url":"https://hoursweep.vercel.app/about","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Learn how Hoursweep computes global time zones, Daylight Saving Time transitions, and working-hours overlaps 100% inside your browser using native IANA Intl APIs.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/">
+      <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="#162B5C"/>
+  <rect x="10" y="18" width="12" height="28" rx="3" fill="#233E7A"/>
+  <rect x="22" y="18" width="10" height="28" rx="2" fill="#FDE7C8"/>
+  <rect x="32" y="18" width="22" height="28" rx="3" fill="#FFFDF8"/>
+  <rect x="34" y="18" width="12" height="5" rx="1.5" fill="#156B45"/>
+  <rect x="31" y="11" width="4" height="42" rx="2" fill="#C96A14"/>
+  <circle cx="33" cy="11" r="4" fill="#C96A14"/>
+</svg>
+      <span>Hoursweep</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="/">Converter</a><a href="/meeting-planner">Meeting Planner</a><a href="/world-clock">World Clock</a><a href="/est-to-ist">EST → IST</a><a href="/utc-converter">UTC</a><a href="/time-difference">Time Diff</a>
+    </nav>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+  </div>
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="All pages">
+    <div class="mobile-drawer-grid">
+      <a href="/">Time Converter</a><a href="/meeting-planner">Meeting Planner</a><a href="/world-clock">World Clock</a><a href="/est-to-ist">EST to IST</a><a href="/pst-to-est">PST to EST</a><a href="/est-to-gmt">EST to GMT</a><a href="/utc-converter">UTC Converter</a><a href="/ist-to-gmt">IST to GMT</a><a href="/pst-to-ist">PST to IST</a><a href="/time-difference">Time Difference</a><a href="/about" aria-current="page">About</a><a href="/privacy">Privacy</a>
+    </div>
+  </nav>
+</header>
+  <main id="main-content" data-page="about">
+    <div class="container">
+      <div class="page-hero">
+        <h1>About Hoursweep</h1>
+        <p class="page-subtitle">A fast, ad-free, 100% browser-side world clock and meeting overlap planner built on native IANA time-zone rules.</p>
+      </div>
+      
+    <div class="action-bar">
+      <a class="btn btn-primary" href="/">Open Time Converter</a>
+      <a class="btn" href="/meeting-planner">Meeting Overlap Planner</a>
+      <a class="btn" href="/world-clock">Live World Clock</a>
+    </div>
+    <section class="content-section">
+      <h2>How Hoursweep Works</h2>
+      <p>Hoursweep is a 100% browser-side world clock, time-zone converter, and meeting overlap planner. Instead of relying on hardcoded UTC offset tables that break twice a year during Daylight Saving Time changes, Hoursweep delegates every conversion to your browser's native IANA <code>Intl.DateTimeFormat</code> engine.</p>
+      <h3>Full DST, Half-Hour &amp; 45-Minute Accuracy</h3>
+      <p>Every pinned city queries its canonical IANA identifier — including half-hour offsets such as <code>Asia/Kolkata</code> (UTC+5:30), <code>Australia/Adelaide</code> (UTC+9:30/+10:30), <code>America/St_Johns</code> (UTC−3:30/−2:30), and <code>Asia/Tehran</code> (UTC+3:30), as well as 45-minute offsets like <code>Asia/Kathmandu</code> (UTC+5:45) and <code>Pacific/Chatham</code> (UTC+12:45/+13:45).</p>
+      <h3>Zero-Server Architecture</h3>
+      <p>There is no backend database, no external font CDN, and no third-party time API. Shareable board links encode your pinned cities and selected minute directly in the URL fragment (<code>#s=...</code>), and RFC 5545 <code>.ics</code> files plus <code>1200×630</code> PNG overlap cards are generated locally in memory.</p>
+    </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>Hoursweep · 100% browser-side IANA time-zone engine · No sign-up required</div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/">Converter</a>
+      <a href="/meeting-planner">Meeting Planner</a>
+      <a href="/world-clock">World Clock</a>
+      <a href="/time-difference">Time Diff</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
